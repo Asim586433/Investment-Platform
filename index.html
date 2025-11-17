@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestPro | Smart Investment Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --error: #ef4444;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Layout Components */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-light {
+            background-color: var(--light);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .hero .btn {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .hero .btn:hover {
+            background-color: var(--light);
+        }
+
+        .hero .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .hero .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Investment Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .faq-question {
+            padding: 1.5rem 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 0 1.5rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        /* Auth Forms */
+        .auth-container {
+            max-width: 400px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        /* System Pages */
+        .system-page {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 3rem;
+        }
+
+        /* Product Detail Page */
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .product-image {
+            background-color: #f1f5f9;
+            border-radius: var(--border-radius);
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--secondary);
+        }
+
+        .product-info h1 {
+            margin-bottom: 1rem;
+        }
+
+        .product-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .meta-item {
+            padding: 1rem;
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .meta-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .meta-label {
+            font-size: 0.875rem;
+            color: var(--secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Page-specific styles */
+        .page-header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .features-grid, .products-grid, .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-detail {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 0.75rem 0;
+            color: var(--dark);
+            font-weight: 500;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-auth-buttons .btn {
+            width: 100%;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background-color: var(--success);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">InvestPro</a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Investment Products</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="signup.html" class="btn">Sign Up</a>
+            </div>
+            
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">InvestPro</a>
+            <button class="close-menu">×</button>
+        </div>
+        
+        <ul class="mobile-nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Investment Products</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        
+        <div class="mobile-auth-buttons">
+            <a href="login.html" class="btn btn-outline">Log In</a>
+            <a href="signup.html" class="btn">Sign Up</a>
+        </div>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Action completed successfully!
+    </div>
+
+    <!-- Main Content Area - This will be replaced by page-specific content -->
+    <main id="main-content">
+        <!-- Homepage Content -->
+        <div id="home-page" class="page-content active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <h1 class="fade-in">Smart Investments for Your Future</h1>
+                    <p class="fade-in delay-1">Access premium investment opportunities with transparent fees and expert guidance. Start building your financial future today.</p>
+                    <div class="hero-buttons">
+                        <a href="#signup" class="btn fade-in delay-2">Get Started</a>
+                        <a href="#products" class="btn btn-outline fade-in delay-3">Explore Products</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="section">
+                <div class="container">
+                    <h2 class="text-center">Why Choose InvestPro?</h2>
+                    <p class="text-center">We provide innovative investment solutions tailored to your financial goals.</p>
+                    
+                    <div class="features-grid">
+                        <div class="card fade-in">
+                            <div class="feature-icon">📈</div>
+                            <h3>Expert Portfolio Management</h3>
+                            <p>Our team of financial experts manages your investments with proven strategies and continuous monitoring.</p>
+                        </div>
+                        
+                        <div class="card fade-in delay-1">
+                            <div class="feature-icon">🔒</div>
+                            <h3>Secure & Regulated</h3>
+                            <p>Your investments are protected with industry-leading security measures and full regulatory compliance.</p>
+                        </div>
+                        
+                        <div class="card fade-in delay-2">
+                            <div class="feature-icon">💼</div>
+                            <h3>Diverse Investment Options</h3>
+                            <p>Access a wide range of investment products from stocks and bonds to alternative assets.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Investment Products Preview -->
+            <section class="section section-light" id="products">
+                <div class="container">
+                    <h2 class="text-center">Featured Investment Products</h2>
+                    <p class="text-center">Explore our carefully curated selection of investment opportunities.</p>
+                    
+                    <div class="products-grid">
+                        <div class="card product-card fade-in">
+                            <div class="product-badge">Popular</div>
+                            <h3>Growth Portfolio</h3>
+                            <p>Designed for long-term capital appreciation with a diversified mix of equities.</p>
+                            <p><strong>Minimum Investment:</strong> $5,000</p>
+                            <p><strong>Expected Return:</strong> 7-9% annually</p>
+                            <button class="btn view-product-btn" data-product="growth" style="margin-top: 1rem;">Learn More</button>
+                        </div>
+                        
+                        <div class="card product-card fade-in delay-1">
+                            <div class="product-badge">New</div>
+                            <h3>Income Fund</h3>
+                            <p>Focus on steady income generation through dividend stocks and bonds.</p>
+                            <p><strong>Minimum Investment:</strong> $3,000</p>
+                            <p><strong>Expected Return:</strong> 4-6% annually</p>
+                            <button class="btn view-product-btn" data-product="income" style="margin-top: 1rem;">Learn More</button>
+                        </div>
+                        
+                        <div class="card product-card fade-in delay-2">
+                            <h3>Sustainable Investments</h3>
+                            <p>Ethical investing with companies that meet strict environmental and social criteria.</p>
+                            <p><strong>Minimum Investment:</strong> $2,500</p>
+                            <p><strong>Expected Return:</strong> 6-8% annually</p>
+                            <button class="btn view-product-btn" data-product="sustainable" style="margin-top: 1rem;">Learn More</button>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" style="margin-top: 3rem;">
+                        <a href="#products-page" class="btn btn-outline">View All Products</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Preview -->
+            <section class="section">
+                <div class="container">
+                    <h2 class="text-center">Frequently Asked Questions</h2>
+                    <p class="text-center">Find answers to common questions about our investment platform.</p>
+                    
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <div class="faq-question">What is the minimum investment amount?</div>
+                            <div class="faq-answer">
+                                <p>The minimum investment varies by product, starting from $1,000 for our basic investment plans and going up to $10,000 for premium offerings. Each product page clearly states the minimum investment required.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">How are my investments protected?</div>
+                            <div class="faq-answer">
+                                <p>We implement multiple layers of security including encryption, two-factor authentication, and regular security audits. Additionally, we comply with all financial regulations and maintain appropriate insurance coverage.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" style="margin-top: 2rem;">
+                        <a href="#faq-page" class="btn btn-outline">View All FAQs</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="section section-light" id="signup">
+                <div class="container">
+                    <div class="text-center">
+                        <h2>Ready to Start Investing?</h2>
+                        <p>Join thousands of investors who trust us with their financial future.</p>
+                        <div style="margin-top: 2rem;">
+                            <a href="#signup-page" class="btn">Create Your Account</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Us Page -->
+        <div id="about-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">About InvestPro</h1>
+                    <p class="page-subtitle">Learn about our mission, values, and the team behind our success.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="text-center" style="max-width: 800px; margin: 0 auto 3rem;">
+                        <h2>Our Mission</h2>
+                        <p>At InvestPro, we believe that everyone deserves access to sophisticated investment strategies previously available only to institutional investors. Our mission is to democratize wealth management through technology, transparency, and expert guidance.</p>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="card">
+                            <h3>Our Story</h3>
+                            <p>Founded in 2015, InvestPro began with a simple idea: make professional investment management accessible to everyone. Today, we manage over $2 billion in assets for more than 50,000 clients worldwide.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Our Values</h3>
+                            <p>Transparency, integrity, and client success guide everything we do. We're committed to putting our clients' interests first and providing clear, honest communication about their investments.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Our Approach</h3>
+                            <p>We combine cutting-edge technology with human expertise to create personalized investment strategies that align with your financial goals and risk tolerance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section-light">
+                <div class="container">
+                    <h2 class="text-center">Our Team</h2>
+                    <p class="text-center">Meet the experts dedicated to your financial success.</p>
+                    
+                    <div class="team-grid">
+                        <div class="team-member card">
+                            <div class="team-photo">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Sarah Johnson</h3>
+                            <p class="meta-label">CEO & Founder</p>
+                            <p>Former portfolio manager with 15+ years of experience in wealth management and financial technology.</p>
+                        </div>
+                        
+                        <div class="team-member card">
+                            <div class="team-photo">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Michael Chen</h3>
+                            <p class="meta-label">Chief Investment Officer</p>
+                            <p>Investment strategist with expertise in global markets and portfolio construction across asset classes.</p>
+                        </div>
+                        
+                        <div class="team-member card">
+                            <div class="team-photo">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Emily Rodriguez</h3>
+                            <p class="meta-label">Head of Client Success</p>
+                            <p>Dedicated to ensuring our clients receive exceptional service and achieve their financial objectives.</p>
+                        </div>
+                        
+                        <div class="team-member card">
+                            <div class="team-photo">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>David Kim</h3>
+                            <p class="meta-label">Technology Director</p>
+                            <p>Leads our engineering team in developing secure, scalable platforms for investment management.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Products Page -->
+        <div id="products-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Investment Products</h1>
+                    <p class="page-subtitle">Explore our diverse range of investment opportunities tailored to different goals and risk profiles.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="products-grid">
+                        <div class="card product-card">
+                            <div class="product-badge">Popular</div>
+                            <h3>Growth Portfolio</h3>
+                            <p>Designed for investors seeking long-term capital appreciation with a higher risk tolerance.</p>
+                            <div class="product-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">7-9%</div>
+                                    <div class="meta-label">Expected Return</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">$5,000</div>
+                                    <div class="meta-label">Minimum Investment</div>
+                                </div>
+                            </div>
+                            <button class="btn view-product-btn" data-product="growth" style="width: 100%;">View Details</button>
+                        </div>
+                        
+                        <div class="card product-card">
+                            <div class="product-badge">New</div>
+                            <h3>Income Fund</h3>
+                            <p>Focus on steady income generation through dividend stocks and high-quality bonds.</p>
+                            <div class="product-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">4-6%</div>
+                                    <div class="meta-label">Expected Return</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">$3,000</div>
+                                    <div class="meta-label">Minimum Investment</div>
+                                </div>
+                            </div>
+                            <button class="btn view-product-btn" data-product="income" style="width: 100%;">View Details</button>
+                        </div>
+                        
+                        <div class="card product-card">
+                            <h3>Sustainable Investments</h3>
+                            <p>Ethical investing with companies that meet strict environmental and social criteria.</p>
+                            <div class="product-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">6-8%</div>
+                                    <div class="meta-label">Expected Return</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">$2,500</div>
+                                    <div class="meta-label">Minimum Investment</div>
+                                </div>
+                            </div>
+                            <button class="btn view-product-btn" data-product="sustainable" style="width: 100%;">View Details</button>
+                        </div>
+                        
+                        <div class="card product-card">
+                            <h3>Balanced Portfolio</h3>
+                            <p>A mix of growth and income investments for moderate risk tolerance.</p>
+                            <div class="product-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">5-7%</div>
+                                    <div class="meta-label">Expected Return</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">$4,000</div>
+                                    <div class="meta-label">Minimum Investment</div>
+                                </div>
+                            </div>
+                            <button class="btn view-product-btn" data-product="balanced" style="width: 100%;">View Details</button>
+                        </div>
+                        
+                        <div class="card product-card">
+                            <h3>Retirement Fund</h3>
+                            <p>Long-term investment strategy focused on capital preservation and steady growth.</p>
+                            <div class="product-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">6-7%</div>
+                                    <div class="meta-label">Expected Return</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">$1,000</div>
+                                    <div class="meta-label">Minimum Investment</div>
+                                </div>
+                            </div>
+                            <button class="btn view-product-btn" data-product="retirement" style="width: 100%;">View Details</button>
+                        </div>
+                        
+                        <div class="card product-card">
+                            <div class="product-badge">Exclusive</div>
+                            <h3>Premium Growth</h3>
+                            <p>High-conviction portfolio with concentrated positions in our top investment ideas.</p>
+                            <div class="product-meta">
+                                <div class="meta-item">
+                                    <div class="meta-value">9-12%</div>
+                                    <div class="meta-label">Expected Return</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-value">$25,000</div>
+                                    <div class="meta-label">Minimum Investment</div>
+                                </div>
+                            </div>
+                            <button class="btn view-product-btn" data-product="premium" style="width: 100%;">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Detail Modal -->
+            <div id="product-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center;">
+                <div class="card" style="max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 id="modal-product-title">Product Details</h2>
+                        <button id="close-modal" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                    </div>
+                    
+                    <div id="modal-product-content">
+                        <!-- Product details will be loaded here -->
+                    </div>
+                    
+                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button class="btn" style="flex: 1;" onclick="showNotification('Product added to your watchlist!')">Add to Watchlist</button>
+                        <button class="btn btn-outline" style="flex: 1;" onclick="showNotification('Application process started!')">Start Application</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Page -->
+        <div id="faq-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Frequently Asked Questions</h1>
+                    <p class="page-subtitle">Find answers to common questions about our platform and services.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <div class="faq-question">What is the minimum investment amount?</div>
+                            <div class="faq-answer">
+                                <p>The minimum investment varies by product, starting from $1,000 for our basic investment plans and going up to $10,000 for premium offerings. Each product page clearly states the minimum investment required.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">How are my investments protected?</div>
+                            <div class="faq-answer">
+                                <p>We implement multiple layers of security including encryption, two-factor authentication, and regular security audits. Additionally, we comply with all financial regulations and maintain appropriate insurance coverage.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Can I withdraw my money at any time?</div>
+                            <div class="faq-answer">
+                                <p>Most of our investment products have specific terms, but we offer liquidity options for various needs. Some products may have early withdrawal fees or notice periods, which are clearly outlined in the product details.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">What fees do you charge?</div>
+                            <div class="faq-answer">
+                                <p>We believe in transparent pricing. Our fees typically range from 0.25% to 0.75% annually, depending on the investment product and account size. There are no hidden fees or commissions.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">How do I track my investment performance?</div>
+                            <div class="faq-answer">
+                                <p>You can monitor your investments through our secure online portal or mobile app, which provides real-time performance data, portfolio analysis, and detailed reports.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Do you provide tax documentation?</div>
+                            <div class="faq-answer">
+                                <p>Yes, we provide all necessary tax documentation, including annual statements and tax forms, to help you file your returns accurately and efficiently.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">Can I change my investment strategy?</div>
+                            <div class="faq-answer">
+                                <p>Absolutely. You can adjust your investment strategy at any time through your account dashboard or by speaking with one of our financial advisors.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">What happens if I need to contact customer support?</div>
+                            <div class="faq-answer">
+                                <p>Our customer support team is available via phone, email, or live chat during business hours. We also have an extensive knowledge base and FAQ section to help you find answers quickly.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center" style="margin-top: 3rem;">
+                        <h3>Still have questions?</h3>
+                        <p>Contact our support team for personalized assistance.</p>
+                        <a href="#contact-page" class="btn" style="margin-top: 1rem;">Contact Us</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Contact Us</h1>
+                    <p class="page-subtitle">Get in touch with our team for any questions or support needs.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="contact-form">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" id="subject" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                        </form>
+                    </div>
+                    
+                    <div class="features-grid" style="margin-top: 4rem;">
+                        <div class="card text-center">
+                            <div class="feature-icon">📞</div>
+                            <h3>Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                            <p>Mon-Fri, 9am-6pm EST</p>
+                        </div>
+                        
+                        <div class="card text-center">
+                            <div class="feature-icon">✉️</div>
+                            <h3>Email</h3>
+                            <p>info@investpro.com</p>
+                            <p>We respond within 24 hours</p>
+                        </div>
+                        
+                        <div class="card text-center">
+                            <div class="feature-icon">📍</div>
+                            <h3>Office</h3>
+                            <p>123 Financial District</p>
+                            <p>New York, NY 10001</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Log In to Your Account</h1>
+                    <p class="page-subtitle">Access your investment portfolio and manage your account.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="auth-container">
+                        <div class="auth-tabs">
+                            <div class="auth-tab active" data-form="login-form">Log In</div>
+                            <div class="auth-tab" data-form="signup-form">Sign Up</div>
+                        </div>
+                        
+                        <form id="login-form" class="auth-form active">
+                            <div class="form-group">
+                                <label for="login-email" class="form-label">Email Address</label>
+                                <input type="email" id="login-email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password" class="form-label">Password</label>
+                                <input type="password" id="login-password" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;">Log In</button>
+                        </form>
+                        
+                        <form id="signup-form" class="auth-form">
+                            <div class="form-group">
+                                <label for="signup-name" class="form-label">Full Name</label>
+                                <input type="text" id="signup-name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-email" class="form-label">Email Address</label>
+                                <input type="email" id="signup-email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-password" class="form-label">Password</label>
+                                <input type="password" id="signup-password" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-confirm" class="form-label">Confirm Password</label>
+                                <input type="password" id="signup-confirm" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                                    <input type="checkbox" style="margin-top: 0.25rem;" required>
+                                    <span>I agree to the <a href="#terms-page">Terms of Service</a> and <a href="#privacy-page">Privacy Policy</a></span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div id="signup-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Create Your Account</h1>
+                    <p class="page-subtitle">Join thousands of investors building their financial future with InvestPro.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="auth-container">
+                        <div class="auth-tabs">
+                            <div class="auth-tab" data-form="login-form-2">Log In</div>
+                            <div class="auth-tab active" data-form="signup-form-2">Sign Up</div>
+                        </div>
+                        
+                        <form id="login-form-2" class="auth-form">
+                            <div class="form-group">
+                                <label for="login-email-2" class="form-label">Email Address</label>
+                                <input type="email" id="login-email-2" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="login-password-2" class="form-label">Password</label>
+                                <input type="password" id="login-password-2" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group" style="display: flex; justify-content: space-between; align-items: center;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox"> Remember me
+                                </label>
+                                <a href="#">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;">Log In</button>
+                        </form>
+                        
+                        <form id="signup-form-2" class="auth-form active">
+                            <div class="form-group">
+                                <label for="signup-name-2" class="form-label">Full Name</label>
+                                <input type="text" id="signup-name-2" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-email-2" class="form-label">Email Address</label>
+                                <input type="email" id="signup-email-2" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-password-2" class="form-label">Password</label>
+                                <input type="password" id="signup-password-2" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="signup-confirm-2" class="form-label">Confirm Password</label>
+                                <input type="password" id="signup-confirm-2" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                                    <input type="checkbox" style="margin-top: 0.25rem;" required>
+                                    <span>I agree to the <a href="#terms-page">Terms of Service</a> and <a href="#privacy-page">Privacy Policy</a></span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Legal Pages -->
+        <div id="terms-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Terms of Use</h1>
+                    <p class="page-subtitle">Please read these terms carefully before using our services.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="system-page">
+                        <h2>1. Agreement to Terms</h2>
+                        <p>By accessing or using InvestPro's services, you agree to be bound by these Terms of Use and all applicable laws and regulations.</p>
+                        
+                        <h2>2. Investment Risks</h2>
+                        <p>All investments involve risk, including the possible loss of principal. Past performance is no guarantee of future results.</p>
+                        
+                        <h2>3. Account Registration</h2>
+                        <p>You must provide accurate and complete information when creating an account and are responsible for maintaining the security of your account credentials.</p>
+                        
+                        <h2>4. Intellectual Property</h2>
+                        <p>All content on this platform is the property of InvestPro and is protected by copyright and other intellectual property laws.</p>
+                        
+                        <h2>5. Limitation of Liability</h2>
+                        <p>InvestPro shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of the service.</p>
+                        
+                        <h2>6. Changes to Terms</h2>
+                        <p>We reserve the right to modify these terms at any time. Continued use of the service after changes constitutes acceptance of the modified terms.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="privacy-page" class="page-content">
+            <section class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Privacy Policy</h1>
+                    <p class="page-subtitle">How we collect, use, and protect your personal information.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="system-page">
+                        <h2>Information We Collect</h2>
+                        <p>We collect information you provide directly to us, such as when you create an account, complete applications, or contact us for support.</p>
+                        
+                        <h2>How We Use Your Information</h2>
+                        <p>We use your information to provide and improve our services, process transactions, communicate with you, and comply with legal obligations.</p>
+                        
+                        <h2>Information Sharing</h2>
+                        <p>We do not sell your personal information. We may share information with service providers, regulators, or in connection with business transfers.</p>
+                        
+                        <h2>Data Security</h2>
+                        <p>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access or disclosure.</p>
+                        
+                        <h2>Your Rights</h2>
+                        <p>You have the right to access, correct, or delete your personal information, and to object to or restrict certain processing activities.</p>
+                        
+                        <h2>Contact Us</h2>
+                        <p>If you have questions about this Privacy Policy, please contact us at privacy@investpro.com.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Additional legal pages would follow similar structure -->
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">InvestPro</div>
+                    <p>Providing innovative investment solutions since 2015. We're committed to helping you achieve your financial goals with transparency and expertise.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home-page">Home</a></li>
+                        <li><a href="#about-page">About Us</a></li>
+                        <li><a href="#products-page">Investment Products</a></li>
+                        <li><a href="#faq-page">FAQs</a></li>
+                        <li><a href="#contact-page">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#disclaimer-page">Disclaimer</a></li>
+                        <li><a href="#terms-page">Terms of Use</a></li>
+                        <li><a href="#privacy-page">Privacy Policy</a></li>
+                        <li><a href="#cookies-page">Cookies Policy</a></li>
+                        <li><a href="#licensing-page">Licensing Information</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>Email: info@investpro.com</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>Address: 123 Financial District, New York, NY 10001</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 InvestPro. All rights reserved. | This is a demo implementation for a Next.js + Headless CMS project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const closeMenuBtn = document.querySelector('.close-menu');
+            const overlay = document.querySelector('.overlay');
+            
+            function openMobileMenu() {
+                mobileMenu.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            mobileMenuBtn.addEventListener('click', openMobileMenu);
+            closeMenuBtn.addEventListener('click', closeMobileMenu);
+            overlay.addEventListener('click', closeMobileMenu);
+            
+            // FAQ Accordion Functionality
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Close all other FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Auth Tabs Functionality
+            const authTabs = document.querySelectorAll('.auth-tab');
+            
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetForm = tab.getAttribute('data-form');
+                    const container = tab.closest('.auth-container');
+                    
+                    // Update active tab
+                    container.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    // Show corresponding form
+                    container.querySelectorAll('.auth-form').forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === targetForm) {
+                            form.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Form Validation and Submission
+            const forms = document.querySelectorAll('form');
+            
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    let isValid = true;
+                    const inputs = this.querySelectorAll('input[required], textarea[required]');
+                    
+                    inputs.forEach(input => {
+                        if (!input.value.trim()) {
+                            isValid = false;
+                            input.style.borderColor = 'var(--error)';
+                        } else {
+                            input.style.borderColor = '';
+                        }
+                    });
+                    
+                    // Check password confirmation
+                    const password = this.querySelector('input[type="password"]');
+                    const confirmPassword = this.querySelector('input[id*="confirm"]');
+                    
+                    if (password && confirmPassword && password.value !== confirmPassword.value) {
+                        isValid = false;
+                        confirmPassword.style.borderColor = 'var(--error)';
+                        showNotification('Passwords do not match!', 'error');
+                    }
+                    
+                    if (isValid) {
+                        showNotification('Form submitted successfully!');
+                        this.reset();
+                        
+                        // If it's a login/signup form, redirect to homepage after a delay
+                        if (this.id.includes('login') || this.id.includes('signup')) {
+                            setTimeout(() => {
+                                navigateToPage('home-page');
+                            }, 1500);
+                        }
+                    } else {
+                        showNotification('Please fill in all required fields correctly.', 'error');
+                    }
+                });
+            });
+            
+            // Product Modal Functionality
+            const productModal = document.getElementById('product-modal');
+            const closeModal = document.getElementById('close-modal');
+            const viewProductBtns = document.querySelectorAll('.view-product-btn');
+            
+            // Product data
+            const productDetails = {
+                growth: {
+                    title: 'Growth Portfolio',
+                    description: 'Designed for investors seeking long-term capital appreciation with a higher risk tolerance. This portfolio primarily consists of equities with growth potential across various sectors and geographies.',
+                    details: [
+                        'Diversified across 50-70 individual stocks',
+                        'Global exposure with focus on US markets (70%)',
+                        'Sector allocation: Technology (25%), Healthcare (20%), Consumer Discretionary (15%), Financials (15%), Others (25%)',
+                        'Rebalanced quarterly',
+                        'Ideal for investors with 5+ year time horizon'
+                    ],
+                    risk: 'High',
+                    liquidity: 'Moderate (30-day notice for full redemption)'
+                },
+                income: {
+                    title: 'Income Fund',
+                    description: 'Focus on steady income generation through dividend stocks and high-quality bonds. This fund aims to provide regular income while preserving capital.',
+                    details: [
+                        '60% dividend-paying stocks, 40% investment-grade bonds',
+                        'Quarterly dividend distributions',
+                        'Average credit quality: AA',
+                        'Average duration: 5-7 years',
+                        'Ideal for retirees or investors seeking regular income'
+                    ],
+                    risk: 'Medium',
+                    liquidity: 'High (7-day redemption)'
+                },
+                sustainable: {
+                    title: 'Sustainable Investments',
+                    description: 'Ethical investing with companies that meet strict environmental, social, and governance (ESG) criteria. Achieve competitive returns while supporting responsible business practices.',
+                    details: [
+                        'Companies screened for ESG performance',
+                        'Excludes tobacco, firearms, and fossil fuels',
+                        'Positive tilt toward renewable energy and clean technology',
+                        'Active ownership and proxy voting',
+                        'Ideal for values-based investors'
+                    ],
+                    risk: 'Medium',
+                    liquidity: 'Moderate (30-day notice for full redemption)'
+                },
+                balanced: {
+                    title: 'Balanced Portfolio',
+                    description: 'A mix of growth and income investments for moderate risk tolerance. This portfolio aims to provide capital appreciation with lower volatility than a pure equity portfolio.',
+                    details: [
+                        '60% equities, 40% fixed income',
+                        'Globally diversified across asset classes',
+                        'Rebalanced semi-annually',
+                        'Automatic risk management through bond allocation',
+                        'Ideal for investors with 3-7 year time horizon'
+                    ],
+                    risk: 'Medium',
+                    liquidity: 'Moderate (15-day redemption)'
+                },
+                retirement: {
+                    title: 'Retirement Fund',
+                    description: 'Long-term investment strategy focused on capital preservation and steady growth. Automatically adjusts asset allocation as target date approaches.',
+                    details: [
+                        'Target-date strategy with gliding path',
+                        'Starts with 80% equities, gradually shifts to 40% equities at target date',
+                        'Low-cost index fund implementation',
+                        'Automatic rebalancing',
+                        'Ideal for retirement savings (401k, IRA)'
+                    ],
+                    risk: 'Medium to Low (decreases over time)',
+                    liquidity: 'Moderate (30-day redemption)'
+                },
+                premium: {
+                    title: 'Premium Growth',
+                    description: 'High-conviction portfolio with concentrated positions in our top investment ideas. This strategy aims for superior returns through active stock selection.',
+                    details: [
+                        'Concentrated portfolio of 15-25 stocks',
+                        'Bottom-up fundamental analysis',
+                        'Higher active share versus benchmarks',
+                        'Monthly performance reviews',
+                        'Ideal for accredited investors seeking alpha'
+                    ],
+                    risk: 'Very High',
+                    liquidity: 'Low (90-day notice for full redemption)'
+                }
+            };
+            
+            viewProductBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = btn.getAttribute('data-product');
+                    const product = productDetails[productId];
+                    
+                    if (product) {
+                        document.getElementById('modal-product-title').textContent = product.title;
+                        
+                        let contentHTML = `
+                            <p>${product.description}</p>
+                            
+                            <h3 style="margin-top: 1.5rem;">Key Features</h3>
+                            <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem;">
+                        `;
+                        
+                        product.details.forEach(detail => {
+                            contentHTML += `<li>${detail}</li>`;
+                        });
+                        
+                        contentHTML += `
+                            </ul>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+                                <div class="meta-item">
+                                    <div class="meta-label">Risk Level</div>
+                                    <div class="meta-value">${product.risk}</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Liquidity</div>
+                                    <div class="meta-value">${product.liquidity}</div>
+                                </div>
+                            </div>
+                        `;
+                        
+                        document.getElementById('modal-product-content').innerHTML = contentHTML;
+                        productModal.style.display = 'flex';
+                    }
+                });
+            });
+            
+            closeModal.addEventListener('click', () => {
+                productModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === productModal) {
+                    productModal.style.display = 'none';
+                }
+            });
+            
+            // Navigation Functionality
+            function navigateToPage(pageId) {
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show target page
+                document.getElementById(pageId).classList.add('active');
+                
+                // Close mobile menu if open
+                closeMobileMenu();
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            // Set up navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('href').substring(1);
+                    navigateToPage(targetPage);
+                });
+            });
+            
+            // Fade-in animation on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+            
+            // Set initial state for fade elements
+            fadeElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', checkFade);
+            window.addEventListener('load', checkFade);
+        });
+        
+        // Notification Function
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.backgroundColor = type === 'error' ? 'var(--error)' : 'var(--success)';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
