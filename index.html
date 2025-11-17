@@ -554,6 +554,42 @@
             margin: 0 auto;
         }
 
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1002;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             h1 {
@@ -697,27 +733,40 @@
         .notification.show {
             transform: translateX(0);
         }
+
+        .notification.error {
+            background-color: var(--error);
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
     </style>
 </head>
 <body>
     <!-- Header & Navigation -->
     <header>
         <div class="header-container">
-            <a href="index.html" class="logo">InvestPro</a>
+            <a href="#home" class="logo">InvestPro</a>
             
             <nav>
                 <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="products.html">Investment Products</a></li>
-                    <li><a href="faq.html">FAQs</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#products">Investment Products</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
             
             <div class="auth-buttons">
-                <a href="login.html" class="btn btn-outline">Log In</a>
-                <a href="signup.html" class="btn">Sign Up</a>
+                <a href="#login" class="btn btn-outline">Log In</a>
+                <a href="#signup" class="btn">Sign Up</a>
             </div>
             
             <button class="mobile-menu-btn">☰</button>
@@ -727,21 +776,21 @@
     <!-- Mobile Menu -->
     <div class="mobile-menu">
         <div class="mobile-menu-header">
-            <a href="index.html" class="logo">InvestPro</a>
+            <a href="#home" class="logo">InvestPro</a>
             <button class="close-menu">×</button>
         </div>
         
         <ul class="mobile-nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="products.html">Investment Products</a></li>
-            <li><a href="faq.html">FAQs</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#products">Investment Products</a></li>
+            <li><a href="#faq">FAQs</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
         
         <div class="mobile-auth-buttons">
-            <a href="login.html" class="btn btn-outline">Log In</a>
-            <a href="signup.html" class="btn">Sign Up</a>
+            <a href="#login" class="btn btn-outline">Log In</a>
+            <a href="#signup" class="btn">Sign Up</a>
         </div>
     </div>
     
@@ -752,10 +801,10 @@
         Action completed successfully!
     </div>
 
-    <!-- Main Content Area - This will be replaced by page-specific content -->
-    <main id="main-content">
-        <!-- Homepage Content -->
-        <div id="home-page" class="page-content active">
+    <!-- Main Content Area -->
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page-content active">
             <!-- Hero Section -->
             <section class="hero">
                 <div class="container">
@@ -797,7 +846,7 @@
             </section>
 
             <!-- Investment Products Preview -->
-            <section class="section section-light" id="products">
+            <section class="section section-light">
                 <div class="container">
                     <h2 class="text-center">Featured Investment Products</h2>
                     <p class="text-center">Explore our carefully curated selection of investment opportunities.</p>
@@ -831,7 +880,7 @@
                     </div>
                     
                     <div class="text-center" style="margin-top: 3rem;">
-                        <a href="#products-page" class="btn btn-outline">View All Products</a>
+                        <a href="#products" class="btn btn-outline">View All Products</a>
                     </div>
                 </div>
             </section>
@@ -859,19 +908,19 @@
                     </div>
                     
                     <div class="text-center" style="margin-top: 2rem;">
-                        <a href="#faq-page" class="btn btn-outline">View All FAQs</a>
+                        <a href="#faq" class="btn btn-outline">View All FAQs</a>
                     </div>
                 </div>
             </section>
 
             <!-- CTA Section -->
-            <section class="section section-light" id="signup">
+            <section class="section section-light">
                 <div class="container">
                     <div class="text-center">
                         <h2>Ready to Start Investing?</h2>
                         <p>Join thousands of investors who trust us with their financial future.</p>
                         <div style="margin-top: 2rem;">
-                            <a href="#signup-page" class="btn">Create Your Account</a>
+                            <a href="#signup" class="btn">Create Your Account</a>
                         </div>
                     </div>
                 </div>
@@ -879,7 +928,7 @@
         </div>
 
         <!-- About Us Page -->
-        <div id="about-page" class="page-content">
+        <div id="about" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">About InvestPro</h1>
@@ -960,7 +1009,7 @@
         </div>
 
         <!-- Products Page -->
-        <div id="products-page" class="page-content">
+        <div id="products" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">Investment Products</h1>
@@ -1072,29 +1121,10 @@
                     </div>
                 </div>
             </section>
-
-            <!-- Product Detail Modal -->
-            <div id="product-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1002; align-items: center; justify-content: center;">
-                <div class="card" style="max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                        <h2 id="modal-product-title">Product Details</h2>
-                        <button id="close-modal" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
-                    </div>
-                    
-                    <div id="modal-product-content">
-                        <!-- Product details will be loaded here -->
-                    </div>
-                    
-                    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
-                        <button class="btn" style="flex: 1;" onclick="showNotification('Product added to your watchlist!')">Add to Watchlist</button>
-                        <button class="btn btn-outline" style="flex: 1;" onclick="showNotification('Application process started!')">Start Application</button>
-                    </div>
-                </div>
-            </div>
         </div>
 
         <!-- FAQ Page -->
-        <div id="faq-page" class="page-content">
+        <div id="faq" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">Frequently Asked Questions</h1>
@@ -1165,14 +1195,14 @@
                     <div class="text-center" style="margin-top: 3rem;">
                         <h3>Still have questions?</h3>
                         <p>Contact our support team for personalized assistance.</p>
-                        <a href="#contact-page" class="btn" style="margin-top: 1rem;">Contact Us</a>
+                        <a href="#contact" class="btn" style="margin-top: 1rem;">Contact Us</a>
                     </div>
                 </div>
             </section>
         </div>
 
         <!-- Contact Page -->
-        <div id="contact-page" class="page-content">
+        <div id="contact" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">Contact Us</h1>
@@ -1235,7 +1265,7 @@
         </div>
 
         <!-- Login Page -->
-        <div id="login-page" class="page-content">
+        <div id="login" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">Log In to Your Account</h1>
@@ -1296,7 +1326,7 @@
                             <div class="form-group">
                                 <label style="display: flex; align-items: flex-start; gap: 0.5rem;">
                                     <input type="checkbox" style="margin-top: 0.25rem;" required>
-                                    <span>I agree to the <a href="#terms-page">Terms of Service</a> and <a href="#privacy-page">Privacy Policy</a></span>
+                                    <span>I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a></span>
                                 </label>
                             </div>
                             
@@ -1308,7 +1338,7 @@
         </div>
 
         <!-- Sign Up Page -->
-        <div id="signup-page" class="page-content">
+        <div id="signup" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">Create Your Account</h1>
@@ -1369,7 +1399,7 @@
                             <div class="form-group">
                                 <label style="display: flex; align-items: flex-start; gap: 0.5rem;">
                                     <input type="checkbox" style="margin-top: 0.25rem;" required>
-                                    <span>I agree to the <a href="#terms-page">Terms of Service</a> and <a href="#privacy-page">Privacy Policy</a></span>
+                                    <span>I agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a></span>
                                 </label>
                             </div>
                             
@@ -1381,7 +1411,7 @@
         </div>
 
         <!-- Legal Pages -->
-        <div id="terms-page" class="page-content">
+        <div id="terms" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">Terms of Use</h1>
@@ -1414,7 +1444,7 @@
             </section>
         </div>
 
-        <div id="privacy-page" class="page-content">
+        <div id="privacy" class="page-content">
             <section class="page-header">
                 <div class="container">
                     <h1 class="page-title">Privacy Policy</h1>
@@ -1450,6 +1480,23 @@
         <!-- Additional legal pages would follow similar structure -->
     </main>
 
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">×</button>
+            <h2 id="modal-product-title">Product Details</h2>
+            
+            <div id="modal-product-content">
+                <!-- Product details will be loaded here -->
+            </div>
+            
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <button class="btn" style="flex: 1;" id="add-to-watchlist">Add to Watchlist</button>
+                <button class="btn btn-outline" style="flex: 1;" id="start-application">Start Application</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1462,22 +1509,22 @@
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#home-page">Home</a></li>
-                        <li><a href="#about-page">About Us</a></li>
-                        <li><a href="#products-page">Investment Products</a></li>
-                        <li><a href="#faq-page">FAQs</a></li>
-                        <li><a href="#contact-page">Contact</a></li>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#products">Investment Products</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-links">
                     <h4>Legal</h4>
                     <ul>
-                        <li><a href="#disclaimer-page">Disclaimer</a></li>
-                        <li><a href="#terms-page">Terms of Use</a></li>
-                        <li><a href="#privacy-page">Privacy Policy</a></li>
-                        <li><a href="#cookies-page">Cookies Policy</a></li>
-                        <li><a href="#licensing-page">Licensing Information</a></li>
+                        <li><a href="#disclaimer">Disclaimer</a></li>
+                        <li><a href="#terms">Terms of Use</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#cookies">Cookies Policy</a></li>
+                        <li><a href="#licensing">Licensing Information</a></li>
                     </ul>
                 </div>
                 
@@ -1597,7 +1644,7 @@
                         // If it's a login/signup form, redirect to homepage after a delay
                         if (this.id.includes('login') || this.id.includes('signup')) {
                             setTimeout(() => {
-                                navigateToPage('home-page');
+                                navigateToPage('home');
                             }, 1500);
                         }
                     } else {
@@ -1608,8 +1655,10 @@
             
             // Product Modal Functionality
             const productModal = document.getElementById('product-modal');
-            const closeModal = document.getElementById('close-modal');
+            const closeModal = document.querySelector('.close-modal');
             const viewProductBtns = document.querySelectorAll('.view-product-btn');
+            const addToWatchlistBtn = document.getElementById('add-to-watchlist');
+            const startApplicationBtn = document.getElementById('start-application');
             
             // Product data
             const productDetails = {
@@ -1737,6 +1786,17 @@
                 productModal.style.display = 'none';
             });
             
+            addToWatchlistBtn.addEventListener('click', () => {
+                showNotification('Product added to your watchlist!');
+                productModal.style.display = 'none';
+            });
+            
+            startApplicationBtn.addEventListener('click', () => {
+                showNotification('Application process started!');
+                productModal.style.display = 'none';
+                navigateToPage('signup');
+            });
+            
             // Close modal when clicking outside
             window.addEventListener('click', (e) => {
                 if (e.target === productModal) {
@@ -1759,6 +1819,9 @@
                 
                 // Scroll to top
                 window.scrollTo(0, 0);
+                
+                // Update URL hash
+                window.location.hash = pageId;
             }
             
             // Set up navigation links
@@ -1768,6 +1831,14 @@
                     const targetPage = this.getAttribute('href').substring(1);
                     navigateToPage(targetPage);
                 });
+            });
+            
+            // Handle initial page load based on URL hash
+            window.addEventListener('load', () => {
+                const hash = window.location.hash.substring(1);
+                if (hash && document.getElementById(hash)) {
+                    navigateToPage(hash);
+                }
             });
             
             // Fade-in animation on scroll
@@ -1800,7 +1871,8 @@
         function showNotification(message, type = 'success') {
             const notification = document.getElementById('notification');
             notification.textContent = message;
-            notification.style.backgroundColor = type === 'error' ? 'var(--error)' : 'var(--success)';
+            notification.className = 'notification';
+            notification.classList.add(type === 'error' ? 'error' : 'success');
             notification.classList.add('show');
             
             setTimeout(() => {
